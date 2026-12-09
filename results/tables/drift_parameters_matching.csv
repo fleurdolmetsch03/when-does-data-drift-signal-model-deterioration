@@ -1,0 +1,7 @@
+mechanism,matching,heart_rate,height,latent_kl_heart_rate,latent_kl_height
+Location,KL,0.265 SD,0.316 SD,0.0500,0.0500
+Location,Marginal,0.265 SD,0.265 SD,0.0500,0.0352
+Scale,KL,x 1.209,x 1.231,0.0500,0.0500
+Scale,Marginal,x 1.209,x 1.209,0.0500,0.0409
+Mixture,KL,1.081 SD,1.287 SD,0.0500,0.0500
+Mixture,Marginal,1.081 SD,1.081 SD,0.0500,0.0319

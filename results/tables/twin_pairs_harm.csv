@@ -1,0 +1,5 @@
+scenario,P(Y|X) changed,delta_excess_log_loss_x1e-3,delta_auc_x1e-2,window_alarm_rate_pct_12_detectors
+Coupled V,no,"-1.24 [-1.29, -1.20]","-0.66 [-0.73, -0.58]",5.4-99.9
+Coupled M,yes,"0.46 [0.39, 0.52]","-1.91 [-2.00, -1.81]",5.4-99.9
+Separated V,no,"-0.10 [-0.15, -0.06]","1.79 [1.71, 1.87]",14.7-99.5
+Separated M,yes,"0.94 [0.88, 1.01]","0.52 [0.43, 0.62]",14.7-99.5

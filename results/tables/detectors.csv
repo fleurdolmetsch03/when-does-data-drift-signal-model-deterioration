@@ -1,0 +1,13 @@
+group,detector,monitored_representation,detection_score
+"Raw inputs, univariate",KS,individual features,-log10 min_j p_j (KS test)
+"Raw inputs, univariate",Wasserstein,individual features,max_j W1_j
+"Raw inputs, multivariate",MMD,joint feature vector,m * MMD^2 (RBF kernel)
+"Raw inputs, multivariate",C2ST,joint feature vector,-log10 p of k-NN accuracy
+"Raw inputs, multivariate",D3,joint feature vector,AUC of logistic regression
+"Raw inputs, multivariate",SPLL,joint feature vector,mean Mahalanobis^2 to nearest cluster
+"Raw inputs, multivariate",IBDD,joint feature vector,standardized mean squared deviation
+Projection,PCA + KS,principal components,-log10 min_k p_k (KS test)
+Projection,SRP + KS,sparse random projection,-log10 min_k p_k (KS test)
+Model-based,BBSDs,predicted probability,-log10 p (KS test)
+Model-based,BBSDh,predicted class,-log10 p (chi-squared test)
+Model-based,Margin Density,share with 0.25 <= p <= 0.75,-log10 p (chi-squared test)

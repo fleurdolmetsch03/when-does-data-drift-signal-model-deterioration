@@ -1,0 +1,13 @@
+detector,window_alarm_rate_pct,streams_with_alarm_pct
+KS,4.5,31
+Wasserstein,4.5,31
+PCA + KS,4.1,24
+SRP + KS,2.9,21
+MMD,3.4,22
+IBDD,4.5,38
+C2ST,3.9,32
+D3,4.9,36
+SPLL,3.4,18
+BBSDs,4.3,25
+BBSDh,4.7,26
+Margin Density,4.7,30
