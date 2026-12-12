@@ -161,13 +161,16 @@ def alarm_harm_spearman(d):
     every scenario, detector and harm measure), 10,000 resamples, percentile interval. In each
     resample the scenario means of alarm rate and harm are recomputed and rho is recomputed
     across the fixed set of scenarios; the CI therefore reflects stream-level simulation
-    variability only, not the choice of scenarios."""
+    variability only, not the choice of scenarios. Alarm rates enter as integer alarm counts,
+    so that scenarios with equal alarm rates are exact ties and receive the same rank."""
     drift = [s for s, v in config.SCENARIOS.items() if s != NO_DRIFT and v["block"] != "4_marginal_matching"]
     mech = [s for s, v in config.SCENARIOS.items() if v["block"] == "2_mechanisms"]
     streams = d["rate_per_stream"].columns
     # bootstrap weights: how often each stream is drawn in each resample (N_BOOT x streams)
     idx = np.random.default_rng(5000).integers(0, len(streams), size=(N_BOOT, len(streams)))
-    w = np.stack([np.bincount(i, minlength=len(streams)) for i in idx]) / len(streams)
+    w = np.stack([np.bincount(i, minlength=len(streams)) for i in idx])
+    n_windows = d["windows"].window.nunique() - DRIFT_WINDOW  # post-drift windows per stream
+    counts = (d["rate_per_stream"] * n_windows).round().astype(np.int64)
 
     def rho(a, b):
         """Spearman's rho along the last axis (Pearson correlation of average ranks)."""
@@ -181,9 +184,9 @@ def alarm_harm_spearman(d):
         cols = {}
         for label, sids in ((f"all {len(drift)} drift scenarios", drift), (f"{len(mech)} pure P(X) mechanisms", mech)):
             h = harm.loc[sids].to_numpy()                                         # scenarios x streams
-            r = np.stack([d["rate_per_stream"].loc[n].loc[sids].to_numpy() for n in ORDER])  # det x scen x streams
-            point = rho(r.mean(-1), h.mean(-1)[None, :])
-            check = [spearmanr(r[k].mean(-1), h.mean(-1)).statistic for k in range(len(ORDER))]
+            r = np.stack([counts.loc[n].loc[sids].to_numpy() for n in ORDER])     # det x scen x streams
+            point = rho(r.sum(-1), h.mean(-1)[None, :])
+            check = [spearmanr(r[k].sum(-1), h.mean(-1)).statistic for k in range(len(ORDER))]
             assert np.allclose(point, check)
             boot = rho(np.einsum("dsn,bn->dbs", r, w), (h @ w.T).T[None, :, :])  # det x N_BOOT
             lo, hi = np.quantile(boot, [0.025, 0.975], axis=1)
